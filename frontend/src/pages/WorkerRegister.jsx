@@ -4,10 +4,10 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import API from "../api/axios";
 import { useLanguage } from "../context/LanguageContext";
-import { CITIES } from "../constants/cities";
+import { CITIES, getCityDisplayName } from "../constants/cities";
 
 function WorkerRegister() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -195,22 +195,21 @@ function WorkerRegister() {
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div>
-                  <label className="block font-bold text-slate-700">City *</label>
-                  <input
-                    type="text"
+                  <label className="block font-bold text-slate-700">City / Location *</label>
+                  <select
                     name="city"
-                    list="worker-city-options"
                     required
-                    placeholder="e.g. Belgaum (Belagavi), Khanapur, Chikodi"
                     value={formData.city}
                     onChange={handleChange}
                     className="mt-0.5 w-full rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] px-2.5 py-1.5 text-xs outline-none focus:border-[#0F9D8A] focus:bg-white"
-                  />
-                  <datalist id="worker-city-options">
+                  >
+                    <option value="">Select Location</option>
                     {CITIES.map((c) => (
-                      <option key={c} value={c} />
+                      <option key={c} value={c}>
+                        {language === "en" ? c : `${c} (${getCityDisplayName(c, language)})`}
+                      </option>
                     ))}
-                  </datalist>
+                  </select>
                 </div>
 
                 <div>
@@ -219,7 +218,7 @@ function WorkerRegister() {
                     type="text"
                     name="area"
                     required
-                    placeholder="e.g. Shivaji Nagar, Kothrud"
+                    placeholder="e.g. Market Yard, Camp, College Road"
                     value={formData.area}
                     onChange={handleChange}
                     className="mt-0.5 w-full rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] px-2.5 py-1.5 text-xs outline-none focus:border-[#0F9D8A] focus:bg-white"

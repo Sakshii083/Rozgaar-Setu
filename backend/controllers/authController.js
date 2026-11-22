@@ -22,6 +22,7 @@ const register = async (req, res) => {
       phone,
       password,
       role,
+      city,
     } = req.body;
 
     // -----------------------------
@@ -80,6 +81,7 @@ const register = async (req, res) => {
       phone,
       password: hashedPassword,
       role,
+      city: city || "",
     });
 
     // -----------------------------

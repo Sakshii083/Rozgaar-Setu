@@ -75,8 +75,13 @@ const getEmployers = async (req, res) => {
     };
 
     if (city && city.trim()) {
+      const trimmedCity = city.trim();
+      let cityPattern = trimmedCity.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
+      if (trimmedCity.toLowerCase().includes("belagavi") || trimmedCity.toLowerCase().includes("belgaum")) {
+        cityPattern = "(?:Belagavi|Belgaum)";
+      }
       query.city = {
-        $regex: city.trim(),
+        $regex: cityPattern,
         $options: "i",
       };
     }

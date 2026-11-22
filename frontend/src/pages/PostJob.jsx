@@ -4,11 +4,11 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { createJob } from "../api/jobApi";
 import { useLanguage } from "../context/LanguageContext";
-import { CITIES } from "../constants/cities";
+import { CITIES, getCityDisplayName } from "../constants/cities";
 
 function PostJob() {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const [formData, setFormData] = useState({
     title: "",
@@ -153,21 +153,20 @@ function PostJob() {
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <div>
                 <label className="block font-bold text-slate-700">City / Location *</label>
-                <input
-                  type="text"
+                <select
                   name="city"
-                  list="job-city-options"
                   required
                   value={formData.city}
                   onChange={handleChange}
-                  placeholder="e.g. Belgaum (Belagavi), Khanapur, Chikodi"
                   className="mt-0.5 w-full rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] px-2.5 py-1.5 text-xs outline-none focus:border-[#0F9D8A] focus:bg-white"
-                />
-                <datalist id="job-city-options">
+                >
+                  <option value="">Select Location</option>
                   {CITIES.map((c) => (
-                    <option key={c} value={c} />
+                    <option key={c} value={c}>
+                      {language === "en" ? c : `${c} (${getCityDisplayName(c, language)})`}
+                    </option>
                   ))}
-                </datalist>
+                </select>
               </div>
 
               <div>

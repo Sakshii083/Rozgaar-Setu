@@ -62,16 +62,23 @@ const fallbackVoiceProfileExtraction = (text) => {
   }
 
   // Extract City
-  const cities = [
-    "Pune", "Mumbai", "Bengaluru", "Hyderabad", "Delhi", "Kolkata", "Chennai",
-    "Ahmedabad", "Jaipur", "Lucknow", "Nagpur", "Indore", "Nashik", "Belgaum",
-    "Mysuru", "Hubballi", "Surat", "Patna", "Bhopal", "Kanpur"
+  const citiesMap = [
+    [["belgaum", "belagavi", "बेलगाम", "ಬೆಳಗಾವಿ", "बेळगाव"], "Belgaum (Belagavi)"],
+    [["khanapur", "खानापुर", "ಖಾನಾಪುರ", "खानापूर"], "Khanapur"],
+    [["chikodi", "चिकोडी", "ಚಿಕ್ಕೋಡಿ"], "Chikodi"],
+    [["nandgad", "नंदगड", "ನಂದಗಡ"], "Nandgad"],
+    [["londa", "लोंडा", "ಲೋಂಡಾ", "लोंढा"], "Londa"],
+    [["nagargali", "नागरगाली", "ನಾಗರಗಾಳಿ", "नागरगाळी"], "Nagargali"],
+    [["dandeli", "दांदेली", "ದಾಂಡೇಲಿ"], "Dandeli"],
+    [["pune", "पुणे"], "Pune"],
+    [["mumbai", "मुंबई"], "Mumbai"],
+    [["bengaluru", "bangalore", "ಬೆಂಗಳೂರು"], "Bengaluru"],
   ];
 
   let city = "";
-  for (const c of cities) {
-    if (lower.includes(c.toLowerCase())) {
-      city = c;
+  for (const [aliases, cName] of citiesMap) {
+    if (aliases.some((alias) => lower.includes(alias))) {
+      city = cName;
       break;
     }
   }

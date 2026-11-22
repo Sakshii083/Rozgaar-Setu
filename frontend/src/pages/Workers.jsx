@@ -5,10 +5,10 @@ import Footer from "../components/Footer";
 import AIFeatures from "../components/AIFeatures";
 import { useLanguage } from "../context/LanguageContext";
 import { searchWorkers } from "../api/workerDashboardApi";
-import { CITIES } from "../constants/cities";
+import { CITIES, getCityDisplayName } from "../constants/cities";
 
 function Workers() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [workers, setWorkers] = useState([]);
@@ -154,7 +154,7 @@ function Workers() {
               <option value="">{t("workers.selectCity") || "All Cities"}</option>
               {cities.map((item) => (
                 <option key={item} value={item}>
-                  {t("hero.cities." + item.toLowerCase()) || item}
+                  {getCityDisplayName(item, language)}
                 </option>
               ))}
             </select>

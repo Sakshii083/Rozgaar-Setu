@@ -9,6 +9,69 @@ export const CITIES = [
   "Dandeli",
 ];
 
+// Multilingual localization map for the 7 locations
+export const CITY_LOCALIZED = {
+  "Belgaum (Belagavi)": {
+    en: "Belgaum (Belagavi)",
+    hi: "बेलगाम (बेलगावी)",
+    kn: "ಬೆಳಗಾವಿ (ಬೆಳಗಾಂ)",
+    mr: "बेळगाव (बेळगावी)",
+    te: "బెల్గాం (బెళగావి)",
+  },
+  "Khanapur": {
+    en: "Khanapur",
+    hi: "खानापुर",
+    kn: "ಖಾನಾಪುರ",
+    mr: "खानापूर",
+    te: "ఖానాపూర్",
+  },
+  "Chikodi": {
+    en: "Chikodi",
+    hi: "चिकोडी",
+    kn: "ಚಿಕ್ಕೋಡಿ",
+    mr: "चिकोडी",
+    te: "చిక్కోడి",
+  },
+  "Nandgad": {
+    en: "Nandgad",
+    hi: "नंदगड",
+    kn: "ನಂದಗಡ",
+    mr: "नंदगड",
+    te: "నందగడ్",
+  },
+  "Londa": {
+    en: "Londa",
+    hi: "लोंडा",
+    kn: "ಲೋಂಡಾ",
+    mr: "लोंढा",
+    te: "లోండా",
+  },
+  "Nagargali": {
+    en: "Nagargali",
+    hi: "नागरगाली",
+    kn: "ನಾಗರಗಾಳಿ",
+    mr: "नागरगाळी",
+    te: "నాగరగాళి",
+  },
+  "Dandeli": {
+    en: "Dandeli",
+    hi: "दांदेली",
+    kn: "ದಾಂಡೇಲಿ",
+    mr: "दांडेली",
+    te: "దాండేలి",
+  },
+};
+
+// Safe helper that always returns a clean display name
+export const getCityDisplayName = (cityName, lang = "en") => {
+  if (!cityName) return "";
+  if (cityName === "Other") return lang === "hi" ? "अन्य" : lang === "kn" ? "ಇತರೆ" : lang === "mr" ? "इतर" : "Other";
+  if (CITY_LOCALIZED[cityName] && CITY_LOCALIZED[cityName][lang]) {
+    return CITY_LOCALIZED[cityName][lang];
+  }
+  return cityName;
+};
+
 // Offline Assistance Phone Numbers (Provided contacts)
 export const ASSISTANCE_CONTACTS = [
   {

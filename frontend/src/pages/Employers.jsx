@@ -3,10 +3,10 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { getEmployers } from "../api/employerApi";
 import { useLanguage } from "../context/LanguageContext";
-import { CITIES } from "../constants/cities";
+import { CITIES, getCityDisplayName } from "../constants/cities";
 
 function Employers() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const [employers, setEmployers] = useState([]);
   const [search, setSearch] = useState("");
@@ -86,7 +86,7 @@ function Employers() {
               >
                 <option value="">All Cities</option>
                 {cities.map((item) => (
-                  <option key={item} value={item}>{item}</option>
+                  <option key={item} value={item}>{getCityDisplayName(item, language)}</option>
                 ))}
               </select>
 

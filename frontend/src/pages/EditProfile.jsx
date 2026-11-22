@@ -3,10 +3,12 @@ import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { getProfile, updateProfile } from "../api/userApi";
-import { CITIES } from "../constants/cities";
+import { CITIES, getCityDisplayName } from "../constants/cities";
+import { useLanguage } from "../context/LanguageContext";
 
 function EditProfile() {
   const navigate = useNavigate();
+  const { language } = useLanguage();
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -163,21 +165,20 @@ function EditProfile() {
 
                 <div>
                   <label className="block font-bold text-slate-700">City / Location *</label>
-                  <input
-                    type="text"
+                  <select
                     name="city"
-                    list="edit-profile-cities"
                     required
                     value={formData.city}
                     onChange={handleChange}
-                    placeholder="e.g. Belgaum (Belagavi), Khanapur, Chikodi"
                     className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F7F9FC] p-3 text-sm outline-none focus:border-[#0F9D8A] focus:bg-white"
-                  />
-                  <datalist id="edit-profile-cities">
+                  >
+                    <option value="">Select Location</option>
                     {CITIES.map((c) => (
-                      <option key={c} value={c} />
+                      <option key={c} value={c}>
+                        {language === "en" ? c : `${c} (${getCityDisplayName(c, language)})`}
+                      </option>
                     ))}
-                  </datalist>
+                  </select>
                 </div>
               </div>
 

@@ -237,7 +237,7 @@ function AIFeatures({ compact = false }) {
                 type="text"
                 value={inputQuery}
                 onChange={(e) => setInputQuery(e.target.value)}
-                placeholder='e.g. "I need a plumber in Pune today budget ₹800" or "Electrician with 4 years experience in Bengaluru"'
+                placeholder='e.g. "I need a plumber in Belgaum (Belagavi) today budget ₹800" or "Electrician with 4 years experience in Khanapur"'
                 className="flex-1 rounded-xl border border-[#E2E8F0] bg-[#F7F9FC] px-4 py-3 text-sm text-[#202938] outline-none transition focus:border-[#0F9D8A] focus:bg-white focus:ring-2 focus:ring-[#0F9D8A]/20"
                 disabled={processing || listening}
               />
@@ -274,10 +274,10 @@ function AIFeatures({ compact = false }) {
             <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
               <span className="font-semibold text-slate-700">Try asking:</span>
               {[
-                "Plumber in Pune",
-                "Electrician in Bengaluru ₹800",
-                "Carpenter in Mumbai",
-                "Painter in Hyderabad",
+                "Plumber in Belgaum (Belagavi)",
+                "Electrician in Khanapur ₹800",
+                "Carpenter in Chikodi",
+                "Painter in Dandeli",
               ].map((sample) => (
                 <button
                   key={sample}

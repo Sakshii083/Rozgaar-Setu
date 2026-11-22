@@ -2,10 +2,11 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { registerUser } from "../api/authApi";
 import { useLanguage } from "../context/LanguageContext";
+import { CITIES, getCityDisplayName } from "../constants/cities";
 
 function Register() {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -13,6 +14,7 @@ function Register() {
     phone: "",
     password: "",
     role: "worker",
+    city: "Belgaum (Belagavi)",
   });
 
   const [loading, setLoading] = useState(false);
@@ -29,7 +31,7 @@ function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!formData.name.trim() || !formData.email.trim() || !formData.password || !formData.phone.trim()) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.password || !formData.phone.trim() || !formData.city) {
       setErrorMessage(t("register.fillAllFields") || "Please fill all required fields.");
       return;
     }
@@ -47,6 +49,7 @@ function Register() {
         ...formData,
         phone: formData.phone.trim(),
         email: formData.email.trim().toLowerCase(),
+        city: formData.city,
       });
 
       alert(res.data.message || t("register.success") || "Account registered successfully! Please log in.");
@@ -167,6 +170,25 @@ function Register() {
                 <option value="professional">👨‍🎓 {t("roles.professional.title") || "Pro"}</option>
               </select>
             </div>
+          </div>
+
+          <div>
+            <label className="block font-bold text-slate-700">
+              {t("common.city") || "Location / City"} *
+            </label>
+            <select
+              name="city"
+              value={formData.city}
+              onChange={handleChange}
+              required
+              className="mt-0.5 w-full rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] px-2.5 py-1.5 text-xs font-semibold text-slate-800 outline-none transition focus:border-[#0F9D8A] focus:bg-white"
+            >
+              {CITIES.map((c) => (
+                <option key={c} value={c}>
+                  {language === "en" ? c : `${c} (${getCityDisplayName(c, language)})`}
+                </option>
+              ))}
+            </select>
           </div>
 
           <button

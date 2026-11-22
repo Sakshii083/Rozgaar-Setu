@@ -5,11 +5,11 @@ import Footer from "../components/Footer";
 import { getJobs } from "../api/jobApi";
 import { applyJob, getWorkerApplications } from "../api/applicationApi";
 import { useLanguage } from "../context/LanguageContext";
-import { CITIES } from "../constants/cities";
+import { CITIES, getCityDisplayName } from "../constants/cities";
 
 function Jobs() {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const [jobs, setJobs] = useState([]);
   const [appliedJobIds, setAppliedJobIds] = useState(new Set());
@@ -196,7 +196,7 @@ function Jobs() {
               <option value="">{t("jobs.city") || "All Cities"}</option>
               {cities.map((c) => (
                 <option key={c} value={c}>
-                  {t("hero.cities." + c.toLowerCase()) || c}
+                  {getCityDisplayName(c, language)}
                 </option>
               ))}
             </select>

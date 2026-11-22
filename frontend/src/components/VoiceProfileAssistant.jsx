@@ -4,6 +4,7 @@ import API from "../api/axios";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import { useLanguage } from "../context/LanguageContext";
+import { CITIES, getCityDisplayName } from "../constants/cities";
 
 const LANGUAGES = [
   { code: "en", label: "English", speechCode: "en-IN" },
@@ -327,7 +328,7 @@ export default function VoiceProfileAssistant() {
                 id="work-description"
                 value={transcript}
                 onChange={(e) => setTranscript(e.target.value)}
-                placeholder="Example: I am a plumber with 6 years of experience. I do residential piping, leak repairs, and bathroom fitting in Pune and nearby areas."
+                placeholder="Example: I am a plumber with 6 years of experience. I do residential piping, leak repairs, and bathroom fitting in Belgaum (Belagavi), Khanapur, and nearby areas."
                 rows={5}
                 disabled={generating || saving}
                 className="w-full rounded-xl border border-[#E2E8F0] bg-[#F7F9FC] p-4 text-sm text-[#202938] outline-none transition focus:border-[#0F9D8A] focus:bg-white focus:ring-2 focus:ring-[#0F9D8A]/20"
@@ -458,13 +459,17 @@ export default function VoiceProfileAssistant() {
                     <label htmlFor="city" className="mb-1 block text-xs font-bold text-slate-700">
                       City
                     </label>
-                    <input
+                    <select
                       id="city"
                       value={profile.city}
                       onChange={(e) => updateField("city", e.target.value)}
                       className="w-full rounded-xl border border-[#E2E8F0] p-3 text-sm outline-none focus:border-[#0F9D8A]"
-                      placeholder="e.g. Pune, Bengaluru, Mumbai"
-                    />
+                    >
+                      <option value="">Select Location</option>
+                      {CITIES.map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 

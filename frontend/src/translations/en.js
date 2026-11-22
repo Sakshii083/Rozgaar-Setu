@@ -59,7 +59,6 @@ const en = {
       "other": "Other"
     },
     "cities": {
-      "pune": "Pune",
       "belgaum": "Belgaum (Belagavi)",
       "belagavi": "Belgaum (Belagavi)",
       "belgaum (belagavi)": "Belgaum (Belagavi)",
@@ -69,12 +68,6 @@ const en = {
       "londa": "Londa",
       "nagargali": "Nagargali",
       "dandeli": "Dandeli",
-      "athani": "Athani",
-      "gokak": "Gokak",
-      "hukkeri": "Hukkeri",
-      "nippani": "Nippani",
-      "sankeshwar": "Sankeshwar",
-      "halsi": "Halsi",
       "other": "Other"
     },
     "benefits": {
@@ -108,7 +101,7 @@ const en = {
     "listening": "I'm listening...",
     "tellSaathi": "Tell Rozgaar Saathi what you need",
     "trySaying": "Try saying:",
-    "example": "I am an electrician with 4 years of experience looking for work in Pune and I expect 900 rupees per day.",
+    "example": "I am an electrician with 4 years of experience looking for work in Belgaum (Belagavi) and I expect 900 rupees per day.",
     "startSpeaking": "Start Speaking",
     "listeningButton": "Listening...",
     "processing": "Processing...",

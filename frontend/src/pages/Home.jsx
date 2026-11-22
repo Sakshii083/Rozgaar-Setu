@@ -5,7 +5,7 @@ import Footer from "../components/Footer";
 import { getStats } from "../api/statsApi";
 import API from "../api/axios";
 import { useLanguage } from "../context/LanguageContext";
-import { CITIES } from "../constants/cities";
+import { CITIES, getCityDisplayName } from "../constants/cities";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -83,8 +83,7 @@ export default function Home() {
   };
 
   const getCityLabel = (cityName) => {
-    if (cityName === "Other") return t("hero.other") || "Other";
-    return t(`hero.cities.${cityName.toLowerCase()}`) || cityName;
+    return getCityDisplayName(cityName, language);
   };
 
   // Compute effective display for summary
