@@ -170,7 +170,7 @@ function EditProfile() {
                     required
                     value={formData.city}
                     onChange={handleChange}
-                    placeholder="e.g. Belagavi, Athani, Chikodi"
+                    placeholder="e.g. Belgaum (Belagavi), Khanapur, Chikodi"
                     className="mt-1 w-full rounded-xl border border-[#E2E8F0] bg-[#F7F9FC] p-3 text-sm outline-none focus:border-[#0F9D8A] focus:bg-white"
                   />
                   <datalist id="edit-profile-cities">

@@ -15,6 +15,7 @@ import WorkerRegister from "./pages/WorkerRegister";
 import EditProfile from "./pages/EditProfile";
 import PostJob from "./pages/PostJob";
 import Applications from "./pages/Applications";
+import OfflineAssistance from "./pages/OfflineAssistance";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import VoiceProfileAssistant from "./components/VoiceProfileAssistant";
@@ -75,6 +76,18 @@ const router = createBrowserRouter([
   {
     path: "/contact",
     element: <Contact />,
+  },
+  {
+    path: "/assistance",
+    element: <OfflineAssistance />,
+  },
+  {
+    path: "/support",
+    element: <OfflineAssistance />,
+  },
+  {
+    path: "/offline-assistance",
+    element: <OfflineAssistance />,
   },
   {
     path: "/worker-register",

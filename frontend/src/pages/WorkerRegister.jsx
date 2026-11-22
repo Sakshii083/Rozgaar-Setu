@@ -201,7 +201,7 @@ function WorkerRegister() {
                     name="city"
                     list="worker-city-options"
                     required
-                    placeholder="e.g. Belagavi, Athani, Chikodi"
+                    placeholder="e.g. Belgaum (Belagavi), Khanapur, Chikodi"
                     value={formData.city}
                     onChange={handleChange}
                     className="mt-0.5 w-full rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] px-2.5 py-1.5 text-xs outline-none focus:border-[#0F9D8A] focus:bg-white"

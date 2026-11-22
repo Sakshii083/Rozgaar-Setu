@@ -9,7 +9,7 @@ function Hero() {
 
   const [skill, setSkill] = useState("Plumber");
   const [customSkill, setCustomSkill] = useState("");
-  const [city, setCity] = useState("Pune");
+  const [city, setCity] = useState("Belgaum (Belagavi)");
   const [customCity, setCustomCity] = useState("");
   const [workers, setWorkers] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -27,16 +27,13 @@ function Hero() {
   ];
 
   const cities = [
-    { name: "Belagavi", key: "belagavi", icon: "📍" },
-    { name: "Athani", key: "athani", icon: "📍" },
-    { name: "Chikodi", key: "chikodi", icon: "📍" },
-    { name: "Gokak", key: "gokak", icon: "📍" },
-    { name: "Hukkeri", key: "hukkeri", icon: "📍" },
-    { name: "Nippani", key: "nippani", icon: "📍" },
-    { name: "Sankeshwar", key: "sankeshwar", icon: "📍" },
-    { name: "Nagargali", key: "nagargali", icon: "📍" },
-    { name: "Halsi", key: "halsi", icon: "📍" },
+    { name: "Belgaum (Belagavi)", key: "belgaum", icon: "📍" },
     { name: "Khanapur", key: "khanapur", icon: "📍" },
+    { name: "Chikodi", key: "chikodi", icon: "📍" },
+    { name: "Nandgad", key: "nandgad", icon: "📍" },
+    { name: "Londa", key: "londa", icon: "📍" },
+    { name: "Nagargali", key: "nagargali", icon: "📍" },
+    { name: "Dandeli", key: "dandeli", icon: "📍" },
   ];
 
   const handleSkillSelect = (selectedSkill) => {

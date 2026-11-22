@@ -25,7 +25,7 @@ router.get("/search", async (req, res) => {
     let cityRegex = null;
     if (city) {
       let cityPattern = escapeRegex(city);
-      if (city.toLowerCase() === "belagavi" || city.toLowerCase() === "belgaum") {
+      if (city.toLowerCase().includes("belagavi") || city.toLowerCase().includes("belgaum")) {
         cityPattern = "(?:Belagavi|Belgaum)";
       }
       cityRegex = new RegExp(`(^|\\b)${cityPattern}(\\b|$)`, "i");

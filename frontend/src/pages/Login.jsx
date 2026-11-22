@@ -145,6 +145,16 @@ function Login() {
             ← {t("nav.home") || "Return to Homepage"}
           </Link>
         </div>
+
+        <div className="mt-3 pt-2.5 border-t border-slate-100 text-center">
+          <Link
+            to="/assistance"
+            className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-300 px-3 py-1 text-[11px] font-bold text-amber-900 hover:bg-amber-100 transition"
+          >
+            <span>📞</span>
+            <span>Need Help? Call Rozgaar Setu</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

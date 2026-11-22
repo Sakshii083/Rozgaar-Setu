@@ -160,7 +160,7 @@ function PostJob() {
                   required
                   value={formData.city}
                   onChange={handleChange}
-                  placeholder="e.g. Belagavi, Athani, Chikodi"
+                  placeholder="e.g. Belgaum (Belagavi), Khanapur, Chikodi"
                   className="mt-0.5 w-full rounded-lg border border-[#E2E8F0] bg-[#F7F9FC] px-2.5 py-1.5 text-xs outline-none focus:border-[#0F9D8A] focus:bg-white"
                 />
                 <datalist id="job-city-options">

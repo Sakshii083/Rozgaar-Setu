@@ -23,7 +23,7 @@ export default function Home() {
   // Skill & City selection states (store identifiers for routing)
   const [selectedSkill, setSelectedSkill] = useState("Painter");
   const [customSkill, setCustomSkill] = useState("");
-  const [selectedCity, setSelectedCity] = useState("Belagavi");
+  const [selectedCity, setSelectedCity] = useState("Belgaum (Belagavi)");
   const [customCity, setCustomCity] = useState("");
 
   // Rozgaar Saathi AI Voice state

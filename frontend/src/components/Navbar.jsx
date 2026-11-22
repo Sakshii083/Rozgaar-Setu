@@ -66,7 +66,7 @@ function Navbar() {
         </Link>
 
         {/* DESKTOP NAVIGATION LINKS */}
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-5 lg:flex">
           <Link
             to="/"
             className={`text-sm font-semibold transition ${
@@ -102,9 +102,20 @@ function Navbar() {
         </nav>
 
         {/* DESKTOP RIGHT ACTIONS */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
+          {/* Prominent Offline Assistance / Support CTA Button */}
+          <Link
+            to="/assistance"
+            className="rounded-full bg-amber-400 hover:bg-amber-500 text-[#172B4D] px-3 py-1 text-xs font-black shadow-xs flex items-center gap-1.5 transition active:scale-95"
+            title="Rozgaar Setu Helpline: 9113045744 / 9008490558"
+          >
+            <span className="text-sm">📞</span>
+            <span className="hidden xl:inline">NEED HELP? CALL ROZGAAR SETU</span>
+            <span className="xl:hidden">NEED HELP? CALL US</span>
+          </Link>
+
           {/* LANGUAGE SELECTOR */}
-          <div className="flex items-center gap-1 rounded-full border border-[#DCE6EF] bg-white px-3 py-1.5 text-xs shadow-2xs">
+          <div className="flex items-center gap-1 rounded-full border border-[#DCE6EF] bg-white px-2.5 py-1 text-xs shadow-2xs">
             <span className="text-xs">🌐</span>
             <select
               value={language}
@@ -125,14 +136,14 @@ function Navbar() {
             <div className="flex items-center gap-2">
               <Link
                 to="/login"
-                className="rounded-full px-4 py-1.5 text-xs font-bold text-[#172B4D] transition hover:bg-slate-100"
+                className="rounded-full px-3.5 py-1.5 text-xs font-bold text-[#172B4D] transition hover:bg-slate-100"
               >
                 {t("nav.login") || "Login"}
               </Link>
 
               <Link
                 to="/register"
-                className="rounded-full bg-[#0F9D8A] px-4 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#0c8272]"
+                className="rounded-full bg-[#0F9D8A] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#0c8272]"
               >
                 {t("nav.getStarted") || "Get Started"}
               </Link>
@@ -220,13 +231,23 @@ function Navbar() {
           )}
         </div>
 
-        {/* MOBILE MENU TOGGLE BUTTON */}
-        <div className="flex items-center gap-2 lg:hidden">
+        {/* MOBILE MENU TOGGLE BUTTON & QUICK HELP */}
+        <div className="flex items-center gap-1.5 lg:hidden">
+          {/* Quick Mobile Helpline Button */}
+          <Link
+            to="/assistance"
+            className="flex items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-black text-[#172B4D] shadow-xs active:scale-95"
+            title="Call Helpline: 9113045744 / 9008490558"
+          >
+            <span>📞</span>
+            <span>HELP</span>
+          </Link>
+
           {/* Mobile Language Selector */}
           <select
             value={language}
             onChange={handleLanguageChange}
-            className="rounded-lg border border-[#DCE6EF] bg-[#F4F8FB] px-2 py-1 text-xs font-bold text-[#172B4D] outline-none"
+            className="rounded-lg border border-[#DCE6EF] bg-[#F4F8FB] px-1.5 py-1 text-xs font-bold text-[#172B4D] outline-none"
             aria-label={t("nav.language") || "Language"}
           >
             <option value="en">EN</option>
@@ -238,7 +259,7 @@ function Navbar() {
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-xl border border-[#DCE6EF] p-1.5 text-slate-700 focus:outline-none"
+            className="rounded-xl border border-[#DCE6EF] p-1 text-slate-700 focus:outline-none"
             aria-label="Toggle menu"
           >
             {menuOpen ? "✕" : "☰"}
@@ -250,6 +271,16 @@ function Navbar() {
       {menuOpen && (
         <div className="border-t border-[#DCE6EF] bg-white px-4 py-3 lg:hidden">
           <div className="flex flex-col gap-1 text-sm font-semibold text-slate-700">
+            {/* Prominent Mobile Offline Helpline Link */}
+            <Link
+              to="/assistance"
+              onClick={() => setMenuOpen(false)}
+              className="rounded-xl bg-amber-100 border border-amber-300 p-2.5 text-center font-black text-amber-950 flex items-center justify-center gap-2 mb-2 shadow-xs"
+            >
+              <span className="text-base">📞</span>
+              <span>NEED HELP? CALL ROZGAAR SETU</span>
+            </Link>
+
             <Link
               to="/"
               onClick={() => setMenuOpen(false)}

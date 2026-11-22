@@ -128,8 +128,8 @@ function Jobs() {
 
     const matchesCity =
       !selectedCity ||
-      (selectedCity.toLowerCase() === "belagavi"
-        ? (job.city?.toLowerCase() === "belagavi" || job.city?.toLowerCase() === "belgaum")
+      (selectedCity.toLowerCase().includes("belgaum") || selectedCity.toLowerCase().includes("belagavi")
+        ? (job.city?.toLowerCase().includes("belagavi") || job.city?.toLowerCase().includes("belgaum"))
         : job.city?.toLowerCase() === selectedCity.toLowerCase());
 
     const matchesType =

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
+import { ASSISTANCE_CONTACT_1, ASSISTANCE_CONTACT_2 } from "../constants/assistance";
 
 function Footer({ compact = false }) {
   const { t, language, changeLanguage } = useLanguage();
@@ -13,10 +14,13 @@ function Footer({ compact = false }) {
             <span>•</span>
             <span className="text-[11px]">{t("footer.tagline") || t("nav.tagline") || "Local Skills. Local Opportunities."}</span>
             <span className="hidden md:inline">•</span>
-            <span className="hidden md:inline text-[11px]">📞 {t("footer.helpline") || "Helpline: 1800-ROZGAAR"}</span>
+            <Link to="/assistance" className="hidden md:inline text-[11px] font-bold text-[#0F9D8A] hover:underline">
+              📞 Helpline: {ASSISTANCE_CONTACT_1} / {ASSISTANCE_CONTACT_2}
+            </Link>
           </div>
 
           <div className="flex items-center gap-4 text-xs font-semibold text-[#173B57]">
+            <Link to="/assistance" className="font-bold text-amber-600 hover:text-amber-700">📞 Need Help?</Link>
             <Link to="/about" className="hover:text-[#0F9D8A]">{t("footer.about") || "About"}</Link>
             <Link to="/contact" className="hover:text-[#0F9D8A]">{t("footer.contact") || "Contact"}</Link>
             <Link to="/jobs" className="hover:text-[#0F9D8A]">{t("nav.jobs") || "Find Jobs"}</Link>
@@ -95,22 +99,24 @@ function Footer({ compact = false }) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
+                <Link to="/assistance" className="font-bold text-amber-300 transition hover:text-amber-200">
+                  📞 Offline Assistance & Helpline
+                </Link>
+              </li>
+              <li>
                 <Link to="/about" className="text-slate-300 transition hover:text-white">
                   {t("footer.about") || "About Rozgaar Setu"}
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="text-slate-300 transition hover:text-white">
-                  {t("footer.contact") || "Helpline & Support"}
+                  {t("footer.contact") || "Contact Support"}
                 </Link>
               </li>
               <li className="pt-2 text-xs text-slate-300">
-                <span className="block font-bold text-white">📞 {t("footer.helpline") || "Toll-Free Helpline"}:</span>
-                <span>1800-ROZGAAR (1800-769-4227)</span>
-              </li>
-              <li className="text-xs text-slate-300">
-                <span className="block font-bold text-white">✉️ {t("footer.emailSupport") || "Email Support"}:</span>
-                <span>support@rozgaarsetu.in</span>
+                <span className="block font-bold text-white">📞 Assistance Contacts:</span>
+                <span className="block font-mono text-amber-300">{ASSISTANCE_CONTACT_1}</span>
+                <span className="block font-mono text-amber-300">{ASSISTANCE_CONTACT_2}</span>
               </li>
             </ul>
           </div>
@@ -134,12 +140,11 @@ function Footer({ compact = false }) {
               ].map((lang) => (
                 <button
                   key={lang.code}
-                  type="button"
                   onClick={() => changeLanguage(lang.code)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                     language === lang.code
-                      ? "bg-[#0F9D8A] text-white font-bold"
-                      : "bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white"
+                      ? "bg-[#0F9D8A] text-white"
+                      : "bg-slate-700/60 text-slate-300 hover:bg-slate-700 hover:text-white"
                   }`}
                 >
                   {lang.label}
@@ -149,15 +154,8 @@ function Footer({ compact = false }) {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-10 border-t border-white/10 pt-6 flex flex-col items-center justify-between gap-4 sm:flex-row text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} Rozgaar Setu. {t("footer.copyright") || "All rights reserved."}</p>
-          <div className="flex gap-6">
-            <Link to="/about" className="hover:text-slate-200">{t("footer.about") || "About"}</Link>
-            <Link to="/contact" className="hover:text-slate-200">{t("footer.contact") || "Contact"}</Link>
-            <Link to="/jobs" className="hover:text-slate-200">{t("nav.jobs") || "Jobs"}</Link>
-            <Link to="/workers" className="hover:text-slate-200">{t("nav.workers") || "Workers"}</Link>
-          </div>
+        <div className="mt-10 border-t border-slate-700/60 pt-6 text-center text-xs text-slate-400">
+          <p>© {new Date().getFullYear()} Rozgaar Setu. Local Employment Platform. All rights reserved.</p>
         </div>
       </div>
     </footer>

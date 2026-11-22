@@ -20,6 +20,7 @@ function AdminDashboard() {
     employers: 0,
     jobs: 0,
     applications: 0,
+    locationStats: [],
   });
 
   useEffect(() => {
@@ -166,7 +167,7 @@ function AdminDashboard() {
 
       {/* System Overview */}
 
-      <div className="rounded-2xl bg-white p-8 shadow-lg">
+      <div className="rounded-2xl bg-white p-8 shadow-lg mb-8">
 
         <h2 className="mb-6 text-2xl font-bold">
           {t("admin.systemOverview")}
@@ -268,6 +269,58 @@ function AdminDashboard() {
 
         </div>
 
+      </div>
+
+      {/* Regional Operations & Offline Assistance Helplines */}
+      <div className="rounded-2xl bg-white p-8 shadow-lg">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6">
+          <div>
+            <h2 className="text-2xl font-bold text-[#173B57]">
+              📍 Regional Operations (7 Supported Locations)
+            </h2>
+            <p className="text-sm text-gray-500 mt-1">
+              Active local employment coverage & offline assistance helplines
+            </p>
+          </div>
+          <div className="mt-3 sm:mt-0 flex gap-2">
+            <span className="rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-bold">
+              Line 1: 9113045744
+            </span>
+            <span className="rounded-full bg-blue-100 text-blue-800 px-3 py-1 text-xs font-bold">
+              Line 2: 9008490558
+            </span>
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            "Belgaum (Belagavi)",
+            "Khanapur",
+            "Chikodi",
+            "Nandgad",
+            "Londa",
+            "Nagargali",
+            "Dandeli",
+          ].map((loc) => {
+            const locData = stats.locationStats?.find((l) => l.location === loc) || {
+              workers: 0,
+              jobs: 0,
+            };
+            return (
+              <div key={loc} className="rounded-xl border border-slate-200 p-4 bg-slate-50">
+                <p className="font-bold text-sm text-[#173B57]">📍 {loc}</p>
+                <div className="mt-2 flex justify-between text-xs text-slate-600">
+                  <span>Registered Workers:</span>
+                  <span className="font-bold text-blue-600">{locData.workers}</span>
+                </div>
+                <div className="mt-1 flex justify-between text-xs text-slate-600">
+                  <span>Open Jobs:</span>
+                  <span className="font-bold text-purple-600">{locData.jobs}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
 
     </DashboardLayout>
