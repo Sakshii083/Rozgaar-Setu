@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import { ASSISTANCE_CONTACT_1, ASSISTANCE_CONTACT_2 } from "../constants/assistance";
 
-function Footer({ compact = false }) {
+function Footer({ compact = false, workersPage = false }) {
   const { t, language, changeLanguage } = useLanguage();
 
   if (compact) {
@@ -35,8 +35,8 @@ function Footer({ compact = false }) {
 
   return (
     <footer className="border-t border-[#E2E8F0] bg-[#173B57] text-white">
-      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <div className={`mx-auto max-w-7xl ${workersPage ? "px-4 py-5 sm:px-6 sm:py-6 lg:px-8" : "px-6 py-12 lg:px-8"}`}>
+        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 ${workersPage ? "gap-x-6 gap-y-5" : "gap-8"}`}>
           {/* Brand Info */}
           <div>
             <div className="flex items-center gap-3">
@@ -48,11 +48,11 @@ function Footer({ compact = false }) {
               </span>
             </div>
 
-            <p className="mt-4 text-sm leading-6 text-slate-300">
+            <p className={`${workersPage ? "mt-2 leading-5" : "mt-4 leading-6"} text-sm text-slate-300`}>
               {t("hero.description")}
             </p>
 
-            <div className="mt-4 flex items-center gap-2 text-xs text-slate-300">
+            <div className={`${workersPage ? "mt-2" : "mt-4"} flex items-center gap-2 text-xs text-slate-300`}>
               <span className="inline-block h-2 w-2 rounded-full bg-[#0F9D8A]"></span>
               <span>{t("nav.tagline") || "Local Opportunities • Direct Connections"}</span>
             </div>
@@ -63,7 +63,7 @@ function Footer({ compact = false }) {
             <h3 className="text-sm font-bold uppercase tracking-wider text-[#F4B942]">
               {t("common.explore") || "Explore"}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className={`${workersPage ? "mt-2 space-y-1.5" : "mt-4 space-y-2.5"} text-sm`}>
               <li>
                 <Link to="/" className="text-slate-300 transition hover:text-white">
                   {t("nav.home") || "Home"}
@@ -97,7 +97,7 @@ function Footer({ compact = false }) {
             <h3 className="text-sm font-bold uppercase tracking-wider text-[#F4B942]">
               {t("footer.helpSupport") || "Help & Support"}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className={`${workersPage ? "mt-2 space-y-1.5" : "mt-4 space-y-2.5"} text-sm`}>
               <li>
                 <Link to="/assistance" className="font-bold text-amber-300 transition hover:text-amber-200">
                   📞 Offline Assistance & Helpline
@@ -113,7 +113,7 @@ function Footer({ compact = false }) {
                   {t("footer.contact") || "Contact Support"}
                 </Link>
               </li>
-              <li className="pt-2 text-xs text-slate-300">
+              <li className={`${workersPage ? "pt-1" : "pt-2"} text-xs text-slate-300`}>
                 <span className="block font-bold text-white">📞 Assistance Contacts:</span>
                 <span className="block font-mono text-amber-300">{ASSISTANCE_CONTACT_1}</span>
                 <span className="block font-mono text-amber-300">{ASSISTANCE_CONTACT_2}</span>
@@ -126,11 +126,11 @@ function Footer({ compact = false }) {
             <h3 className="text-sm font-bold uppercase tracking-wider text-[#F4B942]">
               {t("nav.language") || "Vernacular Support"}
             </h3>
-            <p className="mt-4 text-xs text-slate-300">
+            <p className={`${workersPage ? "mt-2" : "mt-4"} text-xs leading-5 text-slate-300`}>
               {t("footer.vernacularDesc") || "Rozgaar Setu supports Indian vernacular languages for easy access:"}
             </p>
 
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className={`${workersPage ? "mt-2 gap-1.5" : "mt-3 gap-2"} flex flex-wrap`}>
               {[
                 { code: "en", label: "English" },
                 { code: "hi", label: "हिन्दी" },
@@ -141,7 +141,7 @@ function Footer({ compact = false }) {
                 <button
                   key={lang.code}
                   onClick={() => changeLanguage(lang.code)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+                  className={`rounded-lg ${workersPage ? "px-2" : "px-2.5"} py-1 text-xs font-bold transition ${
                     language === lang.code
                       ? "bg-[#0F9D8A] text-white"
                       : "bg-slate-700/60 text-slate-300 hover:bg-slate-700 hover:text-white"
@@ -154,7 +154,7 @@ function Footer({ compact = false }) {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-700/60 pt-6 text-center text-xs text-slate-400">
+        <div className={`${workersPage ? "mt-5 pt-3" : "mt-10 pt-6"} border-t border-slate-700/60 text-center text-xs text-slate-400`}>
           <p>© {new Date().getFullYear()} Rozgaar Setu. Local Employment Platform. All rights reserved.</p>
         </div>
       </div>

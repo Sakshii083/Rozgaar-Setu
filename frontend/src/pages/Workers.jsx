@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import AIFeatures from "../components/AIFeatures";
 import { useLanguage } from "../context/LanguageContext";
 import { searchWorkers } from "../api/workerDashboardApi";
@@ -409,8 +408,6 @@ function Workers() {
           </div>
         </div>
       )}
-
-      <Footer />
     </div>
   );
 }
