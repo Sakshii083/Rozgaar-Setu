@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Rozgaar Setu",
+    "slug": "rozgaar-setu",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#173B57"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rozgaarsetu.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#173B57"
+      },
+      "package": "com.rozgaarsetu.app",
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CALL_PHONE",
+        "android.permission.SEND_SMS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
